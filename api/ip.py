@@ -207,6 +207,8 @@ def ips_handler(ip_list: List[IpDataRequest]):
             finally:
                 db_executor.connect_off()
                 errors += db_executor.errors
+        else:
+            result = { "Status": "DB error connect" }
     except Exception as e:
         print(f'Error processing request: {e}')
         logging.error(f'Error processing request: {e}')
